@@ -169,7 +169,8 @@ def _show_dialog(wx, result: "RunResult", text: str) -> None:
     def _raise():
         try:
             dlg.Raise()
-            dlg.RequestUserAttention()
+            if wx.Platform == "__WXMAC__":
+                dlg.RequestUserAttention()
         except Exception:
             pass
 
@@ -288,7 +289,8 @@ def run_with_window(run_fn: "Callable[[Callable[[str], None]], RunResult]") -> N
             self._timer.Start(120)
             self.CentreOnScreen()
             self.Raise()
-            self.RequestUserAttention()
+            if wx.Platform == "__WXMAC__":
+                self.RequestUserAttention()
 
         def _on_open(self, _evt):
             if self._report_url:
